@@ -1,0 +1,45 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Test and type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Training and inference outputs
+Result/Models/
+Result/*.csv
+Result/*.log
+Result/*.txt
+
+# Local ultrasound image folders
+USData/Liver_report/
+USData/Mammary_report/
+USData/Thyroid_report/
+
+# Common image exports that may be generated locally
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
