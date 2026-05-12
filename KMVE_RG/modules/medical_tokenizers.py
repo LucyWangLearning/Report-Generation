@@ -1,10 +1,12 @@
 import json
 from collections import Counter
+from pathlib import Path
 
 import sys
-# sys.path.append("D:/a_repo_pile/Ultrasound-Report-Generation-main")
-sys.path.append('../')
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
 from config import config as args
 import jieba
 jieba.load_userdict(args.technical_word)

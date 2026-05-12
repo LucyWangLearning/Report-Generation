@@ -131,7 +131,12 @@ class BaseTrainer(object):
 
         self.best_recorder = {'val': {self.mnt_metric: self.mnt_best},
                               'test': {self.mnt_metric_test: self.mnt_best}}
-        self.sentence_bert = SentenceTransformer('distiluse-base-multilingual-cased')
+        # self.sentence_bert = SentenceTransformer('distiluse-base-multilingual-cased')  # 会导致服务器上下载报错，改成下面的方式加载预训练模型
+        sentence_bert_path = getattr(self.args, 'sentence_bert_path', '')  # 使用配置中的路径加载 Sentence-BERT 模型
+        if sentence_bert_path and os.path.isdir(sentence_bert_path):
+            self.sentence_bert = SentenceTransformer(sentence_bert_path)
+        else:
+            self.sentence_bert = SentenceTransformer('sentence-transformers/distiluse-base-multilingual-cased')
 # 🚀 修复：必须把冻结的 SentenceBERT 也放到 GPU 上，否则前向传播必崩溃
         self.sentence_bert = self.sentence_bert.to(self.device)
 
@@ -148,7 +153,8 @@ class BaseTrainer(object):
     def train(self):
         not_improved_count = 0
         df = None
-        path = 'D:/a_repo_pile/Ultrasound-Report-Generation-main/Result/log.csv'
+        path = os.path.join(self.args.record_dir, 'log.csv')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         for epoch in range(self.start_epoch, self.epochs + 1):
             result = self._train_epoch(epoch)
             log = {'epoch': epoch}
@@ -394,7 +400,7 @@ class Trainer(BaseTrainer):
             test_met = self.metric_ftns({i: [gt] for i, gt in enumerate(test_gts)},
                                         {i: [re] for i, re in enumerate(test_res)})
 
-            filen_name = 'D:/a_repo_pile/Ultrasound-Report-Generation-main/Result/test_result_{}.csv'.format(epoch)
+            filen_name = os.path.join(self.args.record_dir, 'test_result_{}.csv'.format(epoch))
             df.to_csv(filen_name, index=False, encoding='utf-8-sig')
             
             log.update(**{'test_' + k: v for k, v in test_met.items()})

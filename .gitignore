@@ -26,6 +26,7 @@ Thumbs.db
 htmlcov/
 
 # Training and inference outputs
+Result/
 Result/Models/
 Result/*.csv
 Result/*.log
@@ -43,3 +44,6 @@ USData/Thyroid_report/
 *.bmp
 *.tif
 *.tiff
+
+# 解决huggingface联网问题。
+pretrained_models/

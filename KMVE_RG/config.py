@@ -1,7 +1,14 @@
 __author__ = 'Rio'
+from pathlib import Path
 from yacs.config import CfgNode as CN
 config = CN()
-config.models = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\Result\Models\model_best.pth' # 预训练模型保存路径已修改好的参数 为自己的相关文件夹及地址
+
+ROOT_DIR = Path(__file__).resolve().parent.parent  # 根目录/KMVE_RG/config.py 适配Linux和Windows路径
+RESULT_DIR = ROOT_DIR / 'Result'
+DATA_DIR = ROOT_DIR / 'USData'
+
+config.models = str(RESULT_DIR / 'Models' / 'model_best.pth') # 预训练模型保存路径
+config.sentence_bert_path = str(ROOT_DIR / 'pretrained_models' / 'distiluse-base-multilingual-cased')  # 用于应对服务器上不能链接huggingface导致的下载报错，解决方法是把模型保存项目里，路径指向即可
 
 
 #参数统一性
@@ -9,19 +16,13 @@ config.dataset_name = 'Mamary'
 # config.distiller_num = 18 这个已没用
 # liver:18; Mamary:18; Thyroid:5
 
-
-# 这边调整更改后 要记得保存后运行有效
-# 注意自己的路径配置/U 有这个容易被解读错误  在 Python 字符串中，\U 是 Unicode 转义序列的开始标志，后面应该跟着8位十六进制数字表示一个 Unicode 字符。但在你的路径字符串
-# \U 后面跟着的是 S，不是有效的8位十六进制数字
-#解决方案：使用原始字符串 加个r
-
 #配置的数据集相关参数
-config.image_dir = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\USData\Mammary_report' # 超声图像数据目录 已修改好的参数 为自己的相关文件夹及地址
-config.ann_path = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\USData\new_Mammary2_with_labels2.json' # 注释数据JSON文件路径 已修改好的参数 为自己的相关文件夹及地址
+config.image_dir = str(DATA_DIR / 'Mammary_report') # 超声图像数据目录
+config.ann_path = str(DATA_DIR / 'new_Mammary2_with_labels2.json') # 注释数据JSON文件路径
 
 #配置的技术关键词文件路径
-config.jieba_dir = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\USData\key_technical_words.txt'  # 已修改好的参数 为自己的相关文件夹及地址
-config.technical_word = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\USData\key_technical_words.txt'  # 已修改好的参数 为自己的相关文件夹及地址
+config.jieba_dir = str(DATA_DIR / 'key_technical_words.txt')  # 技术关键词文件路径
+config.technical_word = str(DATA_DIR / 'key_technical_words.txt')  # 技术关键词文件路径
 
 config.dict_pth = ' '
 
@@ -57,8 +58,8 @@ config.n_gpu = 1
 config.epochs = 50
 
 # 配置的模型保存路径
-config.save_dir = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\Result\Models'  # 模型保存目录 已修改好的参数 为自己的相关文件夹及地址
-config.record_dir = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\Result\Records'  # 训练记录保存目录 已修改好的参数 为自己的相关文件夹及地址
+config.save_dir = str(RESULT_DIR / 'Models')  # 模型保存目录
+config.record_dir = str(RESULT_DIR / 'Records')  # 训练记录保存目录
 
 config.save_period = 1
 config.monitor_mode = 'max'
@@ -90,6 +91,6 @@ config.cuda = True
 config.train_smooth_gamma3 = 10.0
 config.train_smooth_gamma2 = 5.0
 config.train_smooth_gamma1 = 4.0
-config.attn_pth = r'D:\a_repo_pile\Ultrasound-Report-Generation-main\Result\Attn_pth' # 注意力机制相关文件保存路径
+config.attn_pth = str(RESULT_DIR / 'Attn_pth') # 注意力机制相关文件保存路径
 
 

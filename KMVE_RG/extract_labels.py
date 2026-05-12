@@ -1,5 +1,6 @@
 import json
 import numpy as np
+from pathlib import Path
 
 # 1. 定义 BI-RADS 核心特征词库（你可以随时增减）
 clinical_keywords = [
@@ -15,9 +16,10 @@ clinical_keywords = [
 ]
 
 def extract_labels():
-    
-    json_path = r'D:\Fuxian\USData\new_Mammary2.json' 
-    out_path = r'D:\Fuxian\new_Model34_Xiufu5_bais_00_Feature_3auto_19\new_Mammary2_with_labels2.json'
+
+    project_root = Path(__file__).resolve().parent.parent
+    json_path = project_root / 'USData' / 'new_Mammary2.json'  # 原始数据集
+    out_path = project_root / 'USData' / 'new_Mammary2_with_labels2.json'  # 输出带multihot标签的数据集
     
     print("正在读取 JSON 数据集...")
     with open(json_path, 'r', encoding='utf-8-sig') as f:

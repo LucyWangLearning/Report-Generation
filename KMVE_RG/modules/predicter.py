@@ -12,9 +12,11 @@ from tqdm import tqdm
 
 warnings.filterwarnings("ignore")
 import sys
+from pathlib import Path
 
-sys.path.append('./')
-# sys.path.append("D:/Fuxian/new_Model34_Xiufu5_bais_00_Feature_3auto_19")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
 
 class BasePredictor(object):
     def __init__(self, model, criterion, metric_ftns, optimizer, args):
@@ -32,7 +34,12 @@ class BasePredictor(object):
         if not os.path.exists(self.checkpoint_dir):
             os.makedirs(self.checkpoint_dir)
         if not os.path.exists(self.attn_pth): os.makedirs(self.attn_pth)
-        self.sentence_bert = SentenceTransformer('distiluse-base-multilingual-cased')
+        # self.sentence_bert = SentenceTransformer('distiluse-base-multilingual-cased')  # 会导致服务器上下载报错，改成下面的方式加载预训练模型
+        sentence_bert_path = getattr(self.args, 'sentence_bert_path', '')  # 使用路径加载 Sentence-BERT 模型，适应服务器环境无法链接 Hugging Face 导致的下载问题
+        if sentence_bert_path and os.path.isdir(sentence_bert_path):
+            self.sentence_bert = SentenceTransformer(sentence_bert_path)
+        else:
+            self.sentence_bert = SentenceTransformer('sentence-transformers/distiluse-base-multilingual-cased')
 
     @abstractmethod
     def _train_epoch(self, epoch):

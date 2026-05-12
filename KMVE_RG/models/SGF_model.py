@@ -2,9 +2,11 @@ import torch
 import torch.nn as nn
 import numpy as np
 import sys
+from pathlib import Path
 
-# sys.path.append("D:/Fuxian/new_Model34_Xiufu5_bais_00_Feature_3auto_19") 
-sys.path.append('../')
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.append(str(PROJECT_ROOT))
 
 from modules.visual_extractor import VisualExtractor
 from modules.encoder_decoder import EncoderDecoder
